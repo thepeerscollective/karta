@@ -1,12 +1,11 @@
-import { BASE } from '@/lib/base';
+import { href } from '@/lib/base';
 
 export default function NotFound() {
   return (
-    <section className="sec"><div className="wrap">
-      <p className="k">404</p>
-      <h1>Tej strony<br /><em>nie ma w kartotece.</em></h1>
-      <p className="lead" style={{ margin: '24px 0 32px' }}>Może adres ma literówkę. Pacjent na pewno jest cały.</p>
-      <div className="row"><a className="btn b-ink" href={`${BASE}/kontakt/`}>Umów wizytę</a><a className="btn b-line" href={`${BASE}/`}>Strona główna</a></div>
+    <section className="page-head"><div className="wrap narrow">
+      <h1>Pod tą lampą nic nie ma.</h1>
+      <p className="lead">Może adres ma literówkę. Wróć na stronę główną albo zadzwoń, jeśli to pilne.</p>
+      <div className="row"><a className="btn b-ink" href={href('/')}>Strona główna</a></div>
     </div></section>
   );
 }

@@ -1,5 +1,5 @@
 /** @type {import('next').NextConfig} */
-const base = process.env.NEXT_PUBLIC_BASE ?? '/karta';
+const base = process.env.NEXT_PUBLIC_BASE ?? '/pod-lampa';
 const nextConfig = {
   output: 'export',
   basePath: base,

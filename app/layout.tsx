@@ -1,26 +1,25 @@
 import type { Metadata, Viewport } from 'next';
-import '@fontsource-variable/newsreader/opsz.css';
-import '@fontsource-variable/newsreader/opsz-italic.css';
-import '@fontsource-variable/instrument-sans/index.css';
-import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/dm-serif-display/latin-ext.css';
+import '@fontsource/dm-serif-display/latin.css';
+import '@fontsource-variable/hanken-grotesk/index.css';
+import '@fontsource/red-hat-mono/500.css';
 import './globals.css';
-import { LANG_BOOT } from '@/components/Lang';
 import { Footer, Header, Reveal } from '@/components/chrome';
-import { BASE } from '@/lib/base';
+import { BASE, LANG_BOOT, NIGHT_BOOT } from '@/lib/base';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://thepeerscollective.com'),
-  title: { default: 'Karta · klinika weterynaryjna, Kraków', template: '%s · Karta' },
-  description: 'Klinika weterynaryjna na Podgórzu, dyżur 24/7. Każdy pacjent ma swoją kartę: imię, charakter i to, czego się boi.',
+  title: { default: 'Pod Lampą, klinika weterynaryjna w Krakowie', template: '%s, Pod Lampą' },
+  description: 'Klinika weterynaryjna na Podgórzu. Przychodnia codziennie 8–22, potem dyżur nocny. Każdą procedurę opisujemy krok po kroku, a opiekun zostaje przy stole.',
   icons: { icon: `${BASE}/favicon.svg` },
-  openGraph: { title: 'Karta · klinika weterynaryjna', description: 'Każdy pacjent ma swoją kartę.', images: [`${BASE}/img/v01.webp`] },
+  openGraph: { title: 'Pod Lampą, klinika weterynaryjna', description: 'Każdego pacjenta oglądamy pod lampą.', images: [`${BASE}/img/szyld.webp`] },
 };
-export const viewport: Viewport = { themeColor: '#F4EFE6', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#1E2A3A', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pl">
-      <head><script dangerouslySetInnerHTML={{ __html: LANG_BOOT }} /></head>
+    <html lang="pl" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: NIGHT_BOOT + LANG_BOOT }} /></head>
       <body>
         <a className="skip" href="#main">Przejdź do treści</a>
         <Header />

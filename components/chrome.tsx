@@ -2,28 +2,54 @@
 import Lang from '@/components/Lang';
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { ADDRESS, HOURS, MAIL, PHONE, href } from '@/lib/base';
+import { ADDRESS, MAIL, PHONE, PHONE_BYE, href, isNightHour, krakowNow, tel } from '@/lib/base';
+import { WORD, WORD_VB } from '@/lib/logo';
 
-const NAV: [string, string][] = [['/uslugi/', 'Usługi'], ['/nowy-pacjent/', 'Nowy pacjent'], ['/pilne/', 'Pilne 24/7'], ['/zespol/', 'Zespół'], ['/pozegnanie/', 'Pożegnanie'], ['/cennik/', 'Cennik'], ['/kontakt/', 'Kontakt']];
-const tel = `tel:${PHONE.replace(/\s/g, '')}`;
+const NAV: [string, string][] = [['/procedury/', 'Procedury'], ['/noc/', 'Dyżur nocny'], ['/pozegnanie/', 'Pożegnanie'], ['/zespol/', 'Zespół'], ['/cennik/', 'Cennik']];
+
+export function Logo({ word = true }: { word?: boolean }) {
+  return (
+    <span className="logo">
+      <img src={href('/img/logo-icon.svg')} alt="" width={44} height={50} />
+      {word && <svg viewBox={WORD_VB} aria-hidden dangerouslySetInnerHTML={{ __html: WORD }} />}
+    </span>
+  );
+}
+
+/** Night is decided in <head> before paint; this keeps it right if the page stays open past 22:00 or 8:00. */
+export function useNight() {
+  const [n, setN] = useState(false);
+  useEffect(() => {
+    const forced = new URLSearchParams(location.search).get('pora');
+    const f = () => {
+      const v = forced === 'noc' ? true : forced === 'dzien' ? false : isNightHour(krakowNow().h);
+      document.documentElement.classList.toggle('noc', v); setN(v);
+    };
+    f(); const t = setInterval(f, 30000); return () => clearInterval(t);
+  }, []);
+  return n;
+}
 
 export function Header() {
   const path = usePathname() ?? '';
-  const calm = path.startsWith('/pozegnanie');
+  const bye = path.startsWith('/pozegnanie');
+  const night = useNight();
   const [open, setOpen] = useState(false);
-  useEffect(() => { document.body.classList.toggle('calm', calm); setOpen(false); }, [calm, path]);
+  useEffect(() => { document.body.classList.toggle('bye', bye); document.documentElement.classList.toggle('nocp', path.startsWith('/noc')); setOpen(false); }, [bye, path]);
   return (
     <>
-      <div className={`bar24${calm ? ' calm' : ''}`}><div className="wrap">
-        {calm
-          ? <a href="tel:+48121111112">Telefon w sprawie pożegnania · +48 12 111 11 12 · odbiera zawsze ta sama osoba</a>
-          : <><a href={tel}>● Dyżur 24/7 · {PHONE}</a><span>·</span><span>ul. Rydlówka 20</span><span>·</span><span>Jedziesz? Zadzwoń z drogi, przygotujemy stół</span></>}
+      <div className="top"><div className="wrap">
+        {bye
+          ? <a href={tel(PHONE_BYE)}>Telefon w sprawie pożegnania: {PHONE_BYE}. Odbiera zawsze ta sama osoba.</a>
+          : night
+            ? <><span className="dot" aria-hidden /><a href={tel(PHONE)}>Dyżur nocny do 8:00: {PHONE}</a><span className="hide-s">Zadzwoń z drogi, drzwi otwieramy po dzwonku.</span></>
+            : <><span className="dot day" aria-hidden /><a href={tel(PHONE)}>Otwarte do 22:00, potem dyżur. {PHONE}</a><span className="hide-s">{ADDRESS}</span></>}
       </div></div>
       <header className={`nav${open ? ' open' : ''}`}><div className="wrap">
-        <a className="logo" href={href('/')} aria-label="Karta, strona główna"><b>Karta</b></a>
-        <nav aria-label="Główna"><ul>{NAV.map(([p, l]) => <li key={p}><a className={p === '/pilne/' ? 'urgent' : undefined} href={href(p)} aria-current={path.startsWith(p.slice(0, -1)) ? 'page' : undefined}>{l}</a></li>)}</ul></nav>
+        <a href={href('/')} aria-label="Pod Lampą, strona główna"><Logo /></a>
+        <nav aria-label="Główna"><ul>{NAV.map(([p, l]) => <li key={p}><a href={href(p)} aria-current={path.startsWith(p.slice(0, -1)) ? 'page' : undefined}>{l}</a></li>)}</ul></nav>
         <Lang />
-        <a className="btn b-ink" href={href('/kontakt/#wizyta')}>Umów wizytę</a>
+        <a className="btn b-ink" href={href('/wizyta/')}>Umów wizytę</a>
         <button className="burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}><span /><span /></button>
       </div></header>
     </>
@@ -34,12 +60,14 @@ export function Footer() {
   return (
     <footer className="foot"><div className="wrap">
       <div className="foot-grid">
-        <div><a className="logo" href={href('/')}><b>Karta</b></a><p><em style={{ color: 'var(--dim)', fontSize: 20 }}>Każdy pacjent ma swoją kartę.</em><br />{ADDRESS}<br />{HOURS}<br /><a href={tel}>{PHONE}</a> · <a href={`mailto:${MAIL}`}>{MAIL}</a></p></div>
-        <ul><li><a href={href('/uslugi/')}>Usługi</a></li><li><a href={href('/nowy-pacjent/')}>Nowy pacjent</a></li><li><a href={href('/pilne/')}>Pilne 24/7</a></li><li><a href={href('/cennik/')}>Cennik</a></li></ul>
-        <ul><li><a href={href('/zespol/')}>Zespół</a></li><li><a href={href('/pozegnanie/')}>Pożegnanie</a></li><li><a href={href('/kontakt/')}>Kontakt</a></li><li><a href={href('/zespol/#praca')}>Kariera</a></li></ul>
-        <ul><li><a href={href('/uslugi/#pakiety')}>Pakiety zdrowia</a></li><li><a href="#">Instagram</a></li><li><a href="#">Polityka prywatności</a></li></ul>
+        <div>
+          <a href={href('/')} aria-label="Pod Lampą, strona główna"><Logo /></a>
+          <p>{ADDRESS}<br />przychodnia codziennie 8:00–22:00<br />dyżur nocny 22:00–8:00<br /><a href={tel(PHONE)}>{PHONE}</a><br /><a href={`mailto:${MAIL}`}>{MAIL}</a></p>
+        </div>
+        <ul><li><a href={href('/procedury/')}>Procedury</a></li><li><a href={href('/noc/')}>Dyżur nocny</a></li><li><a href={href('/cennik/')}>Cennik</a></li><li><a href={href('/wizyta/')}>Umów wizytę</a></li></ul>
+        <ul><li><a href={href('/zespol/')}>Zespół</a></li><li><a href={href('/pozegnanie/')}>Pożegnanie</a></li><li><a href={href('/wizyta/#dojazd')}>Dojazd i parking</a></li><li><a href={href('/polityka-prywatnosci/')}>Polityka prywatności</a></li></ul>
       </div>
-      <div className="foot-bottom">Gabinet bez progów · parking · osobna poczekalnia dla kotów · © {new Date().getFullYear()} · projekt: peers</div>
+      <p className="foot-bottom">Wejście bez progów, osobna poczekalnia dla kotów, parking od podwórza. © {new Date().getFullYear()}, koncept: peers collective</p>
     </div></footer>
   );
 }
