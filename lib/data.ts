@@ -1,9 +1,9 @@
 /** Films on the lightbox: photo + x-ray of the same patient, aligned. */
 export const FILMS = [
   { id: 'pies', name: 'Fasola', who: 'pies, 6 lat', note: 'Biodra w porządku. Serce dobrej wielkości.', alt: 'Pies siedzi na kocyku na stole w gabinecie' },
-  { id: 'kot', name: 'Mruk', who: 'kot, 9 lat', note: 'Kręgosłup bez zmian. Trochę za dużo przysmaków.', alt: 'Pręgowany kot siedzi na kocu w kratę i patrzy w obiektyw' },
+  { id: 'kot', name: 'Mruk', who: 'kot, 9 lat', note: 'Kręgosłup bez zmian. Lekka nadwaga.', alt: 'Pręgowany kot siedzi na kocu w kratę i patrzy w obiektyw' },
   { id: 'krolik', name: 'Kluska', who: 'królik, 3 lata', note: 'Zęby trzonowe do kontroli za pół roku.', alt: 'Królik baran siedzi bokiem na ręczniku' },
-  { id: 'zolw', name: 'Profesor', who: 'żółw, 41 lat', note: 'Płuca czyste. Pancerz jak nowy.', alt: 'Żółw stepowy widziany z góry na stalowym stole' },
+  { id: 'zolw', name: 'Profesor', who: 'żółw, 41 lat', note: 'Płuca czyste. Pancerz bez pęknięć.', alt: 'Żółw stepowy widziany z góry na stalowym stole' },
 ] as const;
 
 export type Step = { t: string; what: string; you: string };
@@ -78,11 +78,11 @@ export const PROCS: Proc[] = [
 ];
 
 export const TEAM = [
-  { img: 'z-halina', name: 'dr Halina Wróbel', role: 'założycielka, choroby wewnętrzne', line: 'Pod lampą od 1998 roku. Koty jej ufają, nikt nie wie dlaczego.', alt: 'Lekarka z siwymi włosami trzyma rudego kota' },
-  { img: 'z-marek', name: 'dr Marek Sowa', role: 'chirurgia, dyżury nocne', line: 'Bierze noce, bo lubi ciszę. Operuje przy radiu Jazz.', alt: 'Lekarz z brodą w granatowym stroju, ręce skrzyżowane' },
-  { img: 'z-ola', name: 'dr Ola Kos', role: 'stomatologia, króliki i gryzonie', line: 'Zagląda do pyszczków, do których nikt inny nie zagląda.', alt: 'Lekarka w granatowym stroju przytula królika' },
-  { img: 'z-kuba', name: 'lek. wet. Kuba Lis', role: 'zwierzęta egzotyczne, szczenięta', line: 'Żółwie, chomiki i każdy szczeniak, który przychodzi pierwszy raz.', alt: 'Młody lekarz trzyma żółwia' },
-  { img: 'noc-recepcja', name: 'Zuza Mróz', role: 'recepcja nocna', line: 'Odbiera telefon o trzeciej w nocy i mówi spokojnie, co robić.', alt: 'Recepcjonistka w nocy pije kawę za ladą' },
+  { img: 'z-halina', name: 'dr Halina Bednarz', role: 'założycielka, choroby wewnętrzne', line: 'Pod lampą od 1998 roku. Koty jej ufają, nikt nie wie dlaczego.', alt: 'Lekarka z siwymi włosami trzyma rudego kota' },
+  { img: 'z-marek', name: 'dr Marek Zieliński', role: 'chirurgia, dyżury nocne', line: 'Bierze noce, bo lubi ciszę. Operuje przy Radiu Jazz.', alt: 'Lekarz z brodą w granatowym stroju, ręce skrzyżowane' },
+  { img: 'z-ola', name: 'dr Ola Nowicka', role: 'stomatologia, króliki i gryzonie', line: 'Zagląda do pyszczków, do których nikt inny nie zagląda.', alt: 'Lekarka w granatowym stroju przytula królika' },
+  { img: 'z-kuba', name: 'lek. wet. Kuba Kamiński', role: 'zwierzęta egzotyczne, szczenięta', line: 'Żółwie, chomiki i każdy szczeniak, który przychodzi pierwszy raz.', alt: 'Młody lekarz trzyma żółwia' },
+  { img: 'noc-recepcja', name: 'Zuza Pawlak', role: 'recepcja nocna', line: 'Odbiera telefon o trzeciej w nocy i mówi spokojnie, co robić.', alt: 'Recepcjonistka w nocy pije kawę za ladą' },
 ];
 
 export const TRIAGE: [string, 'now' | 'today' | 'wait', string][] = [

@@ -10,7 +10,7 @@ export default function Home() {
         <Lightbox />
         <div className="hero-text">
           <h1><span className="d">Każdego pacjenta oglądamy pod lampą.</span><span className="n">Jest noc, a lampa dalej się świeci.</span></h1>
-          <p className="lead d">Klinika weterynaryjna na Podgórzu. Przesuń światło po kliszy: tak patrzymy na psy, koty, króliki i żółwie. Dokładnie i bez pośpiechu.</p>
+          <p className="lead d">Klinika weterynaryjna na Podgórzu. Przesuń światło po kliszy: tak patrzymy na psy, koty, króliki i żółwie.</p>
           <p className="lead n">Przychodnia jest zamknięta, ale dyżur trwa do 8:00. Zadzwoń z drogi, przygotujemy stół i otworzymy drzwi.</p>
           <div className="row d"><a className="btn b-amber" href={href('/wizyta/')}>Umów wizytę</a><a className="link" href={tel(PHONE)}>Pilne? {PHONE}</a></div>
           <div className="row n"><a className="btn b-amber" href={tel(PHONE)}>Dzwonię na dyżur</a><a className="link" href={href('/noc/#co-widzisz')}>Sprawdź, czy jechać od razu</a></div>
@@ -20,7 +20,7 @@ export default function Home() {
       <section className="sec"><div className="wrap owner">
         <div className="owner-text rv">
           <h2>Zostajesz przy stole.</h2>
-          <p className="lead">Badamy przy Tobie, a nie na zapleczu. Jeśli raz trzeba wyjść, na przykład przy zdjęciu RTG, mówimy dlaczego i na jak długo.</p>
+          <p className="lead">Badamy przy Tobie, a nie na zapleczu. Jeśli trzeba na chwilę wyjść, na przykład przy zdjęciu RTG, mówimy dlaczego i na jak długo.</p>
           <ul className="lines">
             <li>Trzymasz go, jeśli tak mu lepiej. Możesz też stać z boku.</li>
             <li>Mówisz „stop” i robimy przerwę. Nikt nie przekonuje Cię, że to nic takiego.</li>
@@ -79,7 +79,7 @@ export default function Home() {
             <dt>Przychodnia</dt><dd>codziennie 8:00–22:00</dd>
             <dt>Dyżur nocny</dt><dd>22:00–8:00, wejście po dzwonku</dd>
             <dt>Parking</dt><dd>od podwórza, sześć miejsc dla pacjentów</dd>
-            <dt>Wejście</dt><dd>bez progów, transporter wjedzie na wózku</dd>
+            <dt>Wejście</dt><dd>bez progów i schodów</dd>
           </dl>
           <div className="row"><a className="btn b-ink" href={href('/wizyta/')}>Umów wizytę</a><a className="link" href={tel(PHONE)}>{PHONE}</a></div>
         </div>

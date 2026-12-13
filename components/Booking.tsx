@@ -62,7 +62,7 @@ export default function Booking() {
 
   if (sent) return (
     <div className="booked" aria-live="polite">
-      <h2>Mamy to. Do zobaczenia, {pet.trim()}.</h2>
+      <h2>Mamy to. Do zobaczenia.</h2>
       <dl className="facts">
         <dt>Kto</dt><dd>{pet.trim()}, {who}</dd>
         <dt>Po co</dt><dd>{r?.[1]}, {r?.[2]}</dd>
