@@ -13,11 +13,13 @@ export default function Team() {
         <p className="lead">Pięć osób, które zobaczysz przy stole albo usłyszysz w telefonie o trzeciej w nocy.</p>
       </div></section>
       <section className="sec"><div className="wrap">
-        <ul className="team">
-          {TEAM.map((t, i) => (
-            <li key={t.name} className={`rv${i % 2 ? ' flip' : ''}`}>
+        <ul className="wall big">
+          {TEAM.map(t => (
+            <li key={t.name}>
+              <span className="clip" aria-hidden />
               <Img n={t.img} alt={t.alt} ratio="4/5" />
-              <div><h2>{t.name}</h2><p className="role">{t.role}</p><p className="lead">{t.line}</p></div>
+              <p className="wall-tag"><b>{t.name}</b><span>{t.role}</span></p>
+              <p className="wall-line">{t.line}</p>
             </li>
           ))}
         </ul>

@@ -1,5 +1,6 @@
 import Img from '@/components/Img';
 import Lightbox from '@/components/Lightbox';
+import Plan from '@/components/Plan';
 import { PROCS, TEAM } from '@/lib/data';
 import { PHONE, PHONE_BYE, href, tel } from '@/lib/base';
 
@@ -18,20 +19,23 @@ export default function Home() {
       </div></section>
 
       <section className="sec"><div className="wrap owner">
-        <div className="owner-text rv">
+        <div className="owner-head rv">
           <h2>Zostajesz przy stole.</h2>
           <p className="lead">Badamy przy Tobie, a nie na zapleczu. Jeśli trzeba na chwilę wyjść, na przykład przy zdjęciu RTG, mówimy dlaczego i na jak długo.</p>
-          <ul className="lines">
-            <li>Trzymasz go, jeśli tak mu lepiej. Możesz też stać z boku.</li>
-            <li>Mówisz „stop” i robimy przerwę. Nikt nie przekonuje Cię, że to nic takiego.</li>
-            <li>Cenę słyszysz, zanim cokolwiek zrobimy. Jeśli plan się zmienia, pytamy jeszcze raz.</li>
-            <li>Wychodzisz z kartką: co znaleźliśmy, co dalej i kiedy kontrola.</li>
-            <li>Po zabiegu to my dzwonimy pierwsi.</li>
-          </ul>
         </div>
-        <div className="owner-ph rv">
-          <Img n="rece" alt="Opiekunka trzyma psa za łapę, lekarz tłumaczy coś obok" ratio="4/5" />
-          <figure className="owner-small"><Img n="czekanie" alt="Opiekunka czeka z kotem w transporterze" ratio="4/5" /><figcaption>Koty czekają w osobnym pokoju, bez psów za ścianą.</figcaption></figure>
+        <div className="owner-stage rv">
+          <Img n="rece" alt="Opiekunka trzyma psa za łapę, lekarz tłumaczy coś obok" className="owner-big" />
+          <div className="film-panel">
+            <span className="clip l" aria-hidden /><span className="clip r" aria-hidden />
+            <p className="fp-tag" aria-hidden data-notr>OPIEKUN</p>
+            <ul className="lines">
+              <li>Trzymasz go, jeśli tak mu lepiej. Możesz też stać z boku.</li>
+              <li>Mówisz „stop” i robimy przerwę. Nikt nie przekonuje Cię, że to nic takiego.</li>
+              <li>Cenę słyszysz, zanim cokolwiek zrobimy. Jeśli plan się zmienia, pytamy jeszcze raz.</li>
+              <li>Wychodzisz z kartką: co znaleźliśmy, co dalej i kiedy kontrola.</li>
+              <li>Po zabiegu to my dzwonimy pierwsi.</li>
+            </ul>
+          </div>
         </div>
       </div></section>
 
@@ -55,7 +59,7 @@ export default function Home() {
       </div></section>
 
       <section className="sec bye-home"><div className="wrap bh">
-        <div className="rv"><Img n="kanapa" alt="Stary pies śpi z głową na dłoni opiekunki" ratio="4/5" /></div>
+        <Img n="kanapa" alt="Stary pies śpi z głową na dłoni opiekunki" ratio="3/2" className="rv" pos="50% 40%" />
         <div className="rv bh-text">
           <h2>Kiedy trzeba się pożegnać</h2>
           <p className="lead">Na pożegnanie jest osobny telefon, osobny pokój z wejściem od ogrodu i tyle czasu, ile potrzebujesz. Możemy też przyjechać do domu, na jego ulubione miejsce.</p>
@@ -66,19 +70,20 @@ export default function Home() {
 
       <section className="sec soft"><div className="wrap">
         <div className="sec-head rv"><h2>Kto jest pod lampą</h2><a className="link" href={href('/zespol/')}>Cały zespół</a></div>
-        <ul className="crew rv">
-          {TEAM.map(t => <li key={t.name}><Img n={t.img} alt={t.alt} ratio="4/5" /><b>{t.name}</b><span>{t.role}</span></li>)}
+        <ul className="wall rv">
+          {TEAM.map(t => <li key={t.name}><span className="clip" aria-hidden /><Img n={t.img} alt={t.alt} ratio="4/5" /><p className="wall-tag"><b>{t.name}</b><span>{t.role}</span></p></li>)}
         </ul>
       </div></section>
 
       <section className="sec"><div className="wrap visit">
-        <div className="rv"><Img n="szyld" alt="Podświetlony szyld Pod Lampą nad wejściem do kliniki nocą" ratio="4/5" /></div>
+        <Plan />
         <div className="rv">
           <h2>Rydlówka 20, Podgórze</h2>
+          <p className="lead">Każde drzwi są do czegoś innego. Koty wchodzą bramą, na pożegnanie idzie się przez ogród, a w nocy dzwonisz przy głównym wejściu.</p>
           <dl className="facts">
             <dt>Przychodnia</dt><dd>codziennie 8:00–22:00</dd>
             <dt>Dyżur nocny</dt><dd>22:00–8:00, wejście po dzwonku</dd>
-            <dt>Parking</dt><dd>od podwórza, sześć miejsc dla pacjentów</dd>
+            <dt>Parking</dt><dd>na podwórzu, sześć miejsc dla pacjentów</dd>
             <dt>Wejście</dt><dd>bez progów i schodów</dd>
           </dl>
           <div className="row"><a className="btn b-ink" href={href('/wizyta/')}>Umów wizytę</a><a className="link" href={tel(PHONE)}>{PHONE}</a></div>

@@ -67,7 +67,7 @@ export function Footer() {
         <ul><li><a href={href('/procedury/')}>Procedury</a></li><li><a href={href('/noc/')}>Dyżur nocny</a></li><li><a href={href('/cennik/')}>Cennik</a></li><li><a href={href('/wizyta/')}>Umów wizytę</a></li></ul>
         <ul><li><a href={href('/zespol/')}>Zespół</a></li><li><a href={href('/pozegnanie/')}>Pożegnanie</a></li><li><a href={href('/wizyta/#dojazd')}>Dojazd i parking</a></li><li><a href={href('/polityka-prywatnosci/')}>Polityka prywatności</a></li></ul>
       </div>
-      <p className="foot-bottom">Wejście bez progów, osobna poczekalnia dla kotów, parking od podwórza. © {new Date().getFullYear()}, koncept: peers collective</p>
+      <p className="foot-bottom">Wejście bez progów, osobna poczekalnia dla kotów, parking na podwórzu. © {new Date().getFullYear()}, koncept: peers collective</p>
     </div></footer>
   );
 }

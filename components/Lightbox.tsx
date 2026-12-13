@@ -36,27 +36,30 @@ export default function Lightbox() {
 
   return (
     <div className="lb-wrap">
-      <div className="lb" ref={box}>
-        <span className="clip l" aria-hidden /><span className="clip r" aria-hidden />
-        <div className="film">
-          {FILMS.map((x, k) => (
-            <div key={x.id} className={`layer${k === i ? ' on' : ''}`} aria-hidden={k !== i}>
-              <img src={img(`f-${x.id}`)} alt={x.alt} loading={k === 0 ? 'eager' : 'lazy'} fetchPriority={k === 0 ? 'high' : undefined} />
-              <img className="xr" src={img(`x-${x.id}`)} alt="" loading={k === 0 ? 'eager' : 'lazy'} />
-            </div>
-          ))}
-          <span className="lamp" aria-hidden />
-          <p className="tag" aria-hidden data-notr>R<br />{f.name.toUpperCase()}<br />POD LAMPĄ KRK</p>
+      <div className="lb-main">
+        <div className="lb" ref={box}>
+          <span className="clip l" aria-hidden /><span className="clip r" aria-hidden />
+          <div className="film">
+            {FILMS.map((x, k) => (
+              <div key={x.id} className={`layer${k === i ? ' on' : ''}`} aria-hidden={k !== i}>
+                <img src={img(`f-${x.id}`)} alt={x.alt} loading={k === 0 ? 'eager' : 'lazy'} fetchPriority={k === 0 ? 'high' : undefined} />
+                <img className="xr" src={img(`x-${x.id}`)} alt="" loading={k === 0 ? 'eager' : 'lazy'} />
+              </div>
+            ))}
+            <span className="lamp" aria-hidden />
+            <p className="tag" aria-hidden data-notr>R<br />{f.name.toUpperCase()}<br />POD LAMPĄ KRK</p>
+          </div>
         </div>
+        <p className="lb-note" aria-live="polite"><b>Na kliszy:</b> {f.note}</p>
       </div>
       <div className="films" role="group" aria-label="Klisze">
         {FILMS.map((x, k) => (
           <button key={x.id} type="button" aria-pressed={k === i} onClick={() => setI(k)}>
+            <img src={img(`x-${x.id}`)} alt="" loading="lazy" />
             <span><b>{x.name}</b>{x.who}</span>
           </button>
         ))}
       </div>
-      <p className="lb-note" aria-live="polite"><b>Na kliszy:</b> {f.note}</p>
     </div>
   );
 }

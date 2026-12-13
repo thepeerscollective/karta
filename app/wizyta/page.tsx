@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Booking from '@/components/Booking';
-import Img from '@/components/Img';
+import Plan from '@/components/Plan';
 import { ADDRESS, MAIL, PHONE, tel } from '@/lib/base';
 
 export const metadata: Metadata = { title: 'Umów wizytę', description: 'Umów wizytę w klinice Pod Lampą na Podgórzu. Przychodnia codziennie 8–22, dyżur nocny 22–8.' };
@@ -20,11 +20,11 @@ export default function Visit() {
             <dt>Adres</dt><dd>{ADDRESS}</dd>
             <dt>Przychodnia</dt><dd>codziennie 8:00–22:00</dd>
             <dt>Dyżur nocny</dt><dd>22:00–8:00, dzwonek po prawej</dd>
-            <dt>Parking</dt><dd>od podwórza, sześć miejsc dla pacjentów</dd>
+            <dt>Parking</dt><dd>na podwórzu, sześć miejsc dla pacjentów</dd>
             <dt>Telefon</dt><dd><a href={tel(PHONE)}>{PHONE}</a></dd>
             <dt>Mail</dt><dd><a href={`mailto:${MAIL}`}>{MAIL}</a></dd>
           </dl>
-          <figure><Img n="koty" alt="Mała poczekalnia dla kotów z wysokimi półkami i drapakiem" ratio="4/5" /><figcaption>Poczekalnia dla kotów ma osobne wejście od bramy.</figcaption></figure>
+          <Plan />
         </aside>
       </div></section>
     </>
