@@ -89,7 +89,7 @@ html.noc .d, html:not(.noc) .n { display: none !important; }
 
 /* sections */
 .sec { padding: var(--pad) 0; }
-.soft { background: radial-gradient(ellipse 55% 38% at 50% 0, var(--glow), transparent 70%), var(--paper); }
+.soft { background: var(--paper); }
 .sec-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
 .ph { position: relative; overflow: hidden; border-radius: 4px; background: #222; }
 .ph img { width: 100%; height: 100%; object-fit: cover; }
@@ -99,7 +99,7 @@ figcaption { font-size: 15px; color: var(--dim); margin-top: 10px; }
 .owner .lead { margin-top: 20px; }
 .lines { list-style: none; margin-top: 32px; }
 .lines li { border-top: 1px solid var(--line); padding: 16px 0 16px 34px; font-size: 19px; position: relative; }
-.lines li::before { content: ''; position: absolute; left: 4px; top: 25px; width: 12px; height: 12px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 14px rgba(233, 162, 59, .6); }
+.lines li::before { content: ''; position: absolute; left: 4px; top: 25px; width: 12px; height: 12px; border-radius: 50%; background: var(--amber); }
 .owner-ph { position: relative; padding-bottom: 60px; }
 .owner-ph > .ph { width: 82%; margin-left: auto; }
 .owner-small { position: absolute; left: 0; bottom: 0; width: 40%; }
@@ -188,7 +188,6 @@ figcaption { font-size: 15px; color: var(--dim); margin-top: 10px; }
 
 /* farewell: slower, quieter */
 body.bye { --amber: #B9AE98; --glow: rgba(150, 160, 140, .10); }
-body.bye .rv { transition-duration: 1.4s; }
 .bye-page h1 { font-size: clamp(40px, 4.6vw, 68px); }
 .bye-page .page-head .lead { color: var(--ink); margin-top: 20px; }
 .bye-page .page-head .lead + .lead { margin-top: 14px; color: var(--dim); }
@@ -261,9 +260,10 @@ html.noc .miss { color: #F08A84; }
 .foot a:hover { color: var(--amber); }
 .foot-bottom { margin-top: 56px; padding-top: 20px; border-top: 1px solid rgba(233, 226, 212, .15); font-size: 14px; color: rgba(233, 226, 212, .55); }
 
-.rv { opacity: 0; transform: translateY(18px); transition: opacity .8s, transform .8s; }
-.rv.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } .layer { transition: none; } }
+.rv { opacity: 1; }
+.bye-page .rv { opacity: 0; transition: opacity 1.4s; }
+.bye-page .rv.in { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .rv, .bye-page .rv { opacity: 1; transition: none; } html { scroll-behavior: auto; } .layer { transition: none; } }
 
 @media (max-width: 1100px) {
   .nav ul { gap: 18px; }
